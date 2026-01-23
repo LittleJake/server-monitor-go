@@ -270,12 +270,20 @@ func CollectionFormat(collections *orderedmap.OrderedMap[int64, CollectionData],
 			"value": map[string]interface{}{},
 		}
 
+		mountPoint := map[string]bool{}
+		//get all mount points
+		for _, collection := range collections.AllFromFront() {
+			for key := range collection[name].(map[string]interface{}) {
+				mountPoint[key] = true
+			}
+		}
+
 		for score, collection := range collections.AllFromFront() {
 			// d := reflect.ValueOf(collection)
 
 			result["time"] = append(result["time"].([]string), time.Unix(score, 0).Format("01-02 15:04"))
 
-			for key, _v := range collection[name].(map[string]interface{}) {
+			for key := range mountPoint {
 
 				// get typed reference to result["value"]
 				resValue := result["value"].(map[string]interface{})
@@ -284,7 +292,12 @@ func CollectionFormat(collections *orderedmap.OrderedMap[int64, CollectionData],
 					resValue[key] = make([]string, 0)
 				}
 
-				resValue[key] = append(resValue[key].([]string), _v.(map[string]interface{})["used"].(string))
+				if collection[name].(map[string]interface{})[key] == nil {
+					resValue[key] = append(resValue[key].([]string), "0")
+					continue
+				}
+
+				resValue[key] = append(resValue[key].([]string), collection[name].(map[string]interface{})[key].(map[string]interface{})["used"].(string))
 			}
 		}
 
