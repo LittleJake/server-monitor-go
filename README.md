@@ -120,7 +120,7 @@ vim .env
 
 ### 鸣谢
 
-[MDUI](https://mdui.org)
+[Bootstrap 5](https://getbootstrap.com)
 
 ### Sponsors
 

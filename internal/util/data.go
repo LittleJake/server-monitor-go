@@ -132,7 +132,7 @@ func GetCollectionByTime(uuid string, refresh bool, start int64, end int64) (*or
 
 	m := orderedmap.NewOrderedMap[int64, CollectionData]()
 	for t, v := range result.AllFromFront() {
-		if t > start && t < end {
+		if t >= start && t <= end {
 			m.Set(t, v)
 			continue
 		}

@@ -2,6 +2,7 @@ package controller
 
 import (
 	"net/http"
+	"time"
 
 	"github.com/LittleJake/server-monitor-go/internal/util"
 	"github.com/gin-gonic/gin"
@@ -72,12 +73,15 @@ func (IndexController) Info(c *gin.Context) {
 		return
 	}
 
+	date := c.DefaultQuery("date", time.Now().Format("2006-01-02"))
+
 	if c.Request.Header.Get("X-Requested-With") == "XMLHttpRequest" {
 		c.HTML(http.StatusOK, "info_ajax.html", gin.H{
 			"uuid":     uuid,
 			"base_url": util.GetEnv("BASE_URL", ""),
 			"info":     info,
 			"latest":   latest,
+			"date":     date,
 			"Context":  c,
 		})
 		return
@@ -88,6 +92,7 @@ func (IndexController) Info(c *gin.Context) {
 		"base_url": util.GetEnv("BASE_URL", ""),
 		"info":     info,
 		"latest":   latest,
+		"date":     date,
 		"Context":  c,
 	})
 	// c.JSON(http.StatusOK, gin.H{"id": uuid, "name": "example"})

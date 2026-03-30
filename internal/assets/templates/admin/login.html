@@ -1,60 +1,62 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.4.6/css/flag-icon.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdui/1.0.2/css/mdui.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css" integrity="sha512-t7Few9xlddEmgd3oKZQahkNI4dS6l80+eGEzFQiqtyVYdvcSG2D3Iub77R20BdotfRPA9caaRkg1tyaJiPmO0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <script type="text/javascript">
-        var onloadCallback = function() {grecaptcha.render('recaptcha', {'sitekey' : '{:env("RECAPTCHA.HTML_TOKEN")}'});};
+        var onloadCallback = function() {grecaptcha.render('recaptcha', {'sitekey' : '{:env("RECAPTCHA.HTML_TOKEN")}' });};
     </script>
 </head>
-<body class="mdui-appbar-with-toolbar mdui-theme-primary-indigo mdui-theme-accent-indigo">
+<body>
 <style>
     #main {min-height: calc(100vh - 150px);}
     .bottom-nav{padding: 10px 0;width: 100%;}
     .nav-text{margin: 20px 20px;}
 </style>
-<div class="mdui-appbar mdui-appbar-fixed">
-    <div class="mdui-toolbar mdui-color-theme">
-        <a href="{:url('/')}" class="mdui-typo-headline">{:lang("Server Monitor")}</a>
-        <div class="mdui-toolbar-spacer"></div>
+
+<nav class="navbar navbar-dark bg-primary fixed-top">
+    <div class="container-fluid">
+        <a href="{:url('/')}" class="navbar-brand">{:lang("Server Monitor")}</a>
     </div>
-</div>
-<div class="mdui-container">
-    <div class="mdui-panel" id="main">
-        <div class="mdui-panel-item mdui-panel-item-open">
-            <div class="mdui-panel-item-header">
-                <div class="mdui-panel-item-title">Login</div>
-            </div>
-            <div class="mdui-panel-item-body">
-                <form>
-                    <div class="mdui-textfield">
-                        <label class="mdui-textfield-label">Login Token</label>
-                        <input class="mdui-textfield-input" autocomplete="off" type="password" name="token" />
-                    </div>
-                    <div id="recaptcha"></div>
-                    <br/>
-                    <input id="submit" type="button" value="Submit" class="mdui-btn mdui-color-theme-accent">
-                </form>
-            </div>
+</nav>
+
+<div class="container-fluid pt-5 mt-3">
+    <div class="card" id="main">
+        <div class="card-header">Login</div>
+        <div class="card-body">
+            <form id="login-form">
+                <div class="mb-3">
+                    <label for="token" class="form-label">Login Token</label>
+                    <input class="form-control" id="token" autocomplete="off" type="password" name="token" />
+                </div>
+                <div id="recaptcha"></div>
+                <br/>
+                <button id="submit" type="button" class="btn btn-primary">Submit</button>
+            </form>
         </div>
     </div>
 </div>
-<div class="bottom-nav mdui-color-indigo">
+
+<div class="bottom-nav bg-indigo text-white">
     <div class="nav-text">
-        <p class="mdui-text-color-white-text">LittleJake, 2020. </p>
-        <p class="mdui-text-color-white-secondary">{:lang('License')}</p>
+        <p>LittleJake, 2020.</p>
+        <p>{:lang('License')}</p>
     </div>
 </div>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdui/1.0.2/js/mdui.min.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFY9jxMb4PGb4UYZiZl7WvOJH3PRrN4tIDI5I6cx10WnfV+H5fQHhpuQ0I" crossorigin="anonymous"></script>
 <script src="https://www.recaptcha.net/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script>
 <script>
     function checkForm(){
-        var captcha = $('textarea[name="g-recaptcha-response"]').val(), token = $('input[name="token"]').val();
-        if (captcha == null || captcha === ''){mdui.alert('Wrong Captcha');return false;}
+        var captcha = $('textarea[name="g-recaptcha-response"]').val();
+        var token = $('#token').val();
+        if (!captcha){ window.alert('Wrong Captcha'); return false; }
+        if (!token){ window.alert('Token cannot be empty'); return false; }
         return true;
     }
     $('#submit').on('click', function () {
@@ -63,11 +65,11 @@
                 type: 'POST',
                 data: {
                     'g-recaptcha-response': $('textarea[name="g-recaptcha-response"]').val(),
-                    'token': $('input[name="token"]').val()
+                    'token': $('#token').val()
                 },
                 success: function (resp) {window.location = "{:url('admin/index/index')}";},
-                error: function (data) {mdui.alert("HTTP"+data.status+" - "+data.responseJSON.message);grecaptcha.reset();}
-            })
+                error: function (data) {window.alert("HTTP" + data.status + " - " + (data.responseJSON ? data.responseJSON.message : 'Error')); grecaptcha.reset();}
+            });
     });
 </script>
 </body>

@@ -1,24 +1,27 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>{{ locale .Context "0000049" }}</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.4.6/css/flag-icon.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdui/1.0.2/css/mdui.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" integrity="sha384-mQ93GRkkJcJ8bvtR9GUFLsI9bG/jJ8ko7oJ+Pm7jZ5oRCCnkp9zVfM7A9N3db1zE" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.4.6/css/flag-icon.min.css">    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css" integrity="sha512-t7Few9xlddEmgd3oKZQahkNI4dS6l80+eGEzFQiqtyVYdvcSG2D3Iub77R20BdotfRPA9caaRkg1tyaJiPmO0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 </head>
-<body class="mdui-appbar-with-toolbar mdui-theme-primary-indigo">
-<div class="mdui-appbar mdui-appbar-fixed">
-    <div class="mdui-toolbar mdui-color-theme">
-        <a href="{:url('/')}" class="mdui-btn mdui-btn-icon mdui-ripple">
-            <i class="mdui-icon material-icons">&#xe5c4;</i>
-        </a>
-        <a href="javascript:;" class="mdui-typo-headline">{{ locale .Context "0000049" }}</a>
-        <div class="mdui-toolbar-spacer"></div>
+<body>
+<nav class="navbar navbar-dark bg-primary fixed-top">
+    <div class="container-fluid">
+        <a href="{:url('/')}" class="btn btn-outline-light btn-sm me-2"><span class="material-icons">arrow_back</span></a>
+        <a class="navbar-brand" href="javascript:;">{{ locale .Context "0000049" }}</a>
     </div>
-</div>
-{{ template "js_template.html" . }}
+</nav>
 
-{{ template "info_template.html" . }}
+<div class="container-fluid pt-5">
+    {{ template "js_template.html" . }}
+
+    {{ template "info_template.html" . }}
+</div>
+
 </body>
 </html>

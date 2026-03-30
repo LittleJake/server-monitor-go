@@ -1,4 +1,4 @@
-{{define "info_template.html"}}
+﻿<div class="container-fluid py-3">
 <style>
     .line {
         margin: 20px;
@@ -33,32 +33,36 @@
         });
     }
 </script>
-<div class="mdui-panel" mdui-panel>
-    <div class="mdui-panel-item mdui-panel-item-open">
-        <div class="mdui-panel-item-header">
-            <i class="mdui-icon material-icons">&#xe88e;</i>
-            <div class="mdui-panel-item-title">{{locale .Context "0000001"}}</div>
-            <div class="mdui-panel-item-summary">{{locale .Context "0000002"}}</div>
-            <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center">
+        <div>
+            <h5 class="mb-0">
+                <i class="bi bi-info-square"></i>
+                {{locale .Context "0000001"}}
+            </h5>
+            <small class="text-muted">{{locale .Context "0000002"}}</small>
         </div>
-        <div class="mdui-panel-item-body mdui-typo">
-            <div class="mdui-col-xs-12 mdui-col-md-6">
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12 col-md-6">
                 <h4>{{locale .Context "0000011"}}</h4>
-                <p class="mdui-valign"><span class="icon-{{ index .info "CPU" | iconName }}"></span>{{ index .info "CPU" }}</p>
-                <script>load_icon({{ index .info "CPU" | iconName }},{{ index .info "CPU" | iconURL }}, {{ index .info "CPU" | iconColor }})</script>
+                <p class="d-flex align-items-center"><span class="icon-{{ index .info "CPU" | iconName }} me-2"></span>{{ index .info "CPU" }}</p>
+                <script>load_icon('{{ index .info "CPU" | iconName }}', '{{ index .info "CPU" | iconURL }}', '{{ index .info "CPU" | iconColor }}')</script>
                 <h4>{{locale .Context "0000012"}}</h4>
-                <p class="mdui-valign"><span class="icon-{{ index .info "System Version" | iconName }}"></span>{{ index .info "System Version" }}</p>
-                <script>load_icon({{ index .info "System Version" | iconName }},{{ index .info "System Version" | iconURL }}, {{ index .info "System Version" | iconColor }})</script>
+                <p class="d-flex align-items-center"><span class="icon-{{ index .info "System Version" | iconName }} me-2"></span>{{ index .info "System Version" }}</p>
+                <script>load_icon('{{ index .info "System Version" | iconName }}', '{{ index .info "System Version" | iconURL }}', '{{ index .info "System Version" | iconColor }}')</script>
                 <h4>{{locale .Context "0000013"}}</h4>
                 <p>{{ index .info "IPV4" }}</p>
                 <h4>{{locale .Context "0000014"}}</h4>
                 <p>{{ index .info "IPV6" }}</p>
                 <h4>{{locale .Context "0000015"}}</h4>
-                <p class="mdui-valign"><span class="mdui-list-item-icon flag-icon flag-icon-{{ index .info "Country Code" | lower }}"></span>{{ index .info "Country" }}</p>
+                <p class="d-flex align-items-center"><span class="flag-icon flag-icon-{{ index .info "Country Code" | lower }} me-2"></span>{{ index .info "Country" }}</p>
                 <h4>{{locale .Context "0000016"}}</h4>
                 <p>{{ index .info "Agent Version" }}</p>
             </div>
-            <div class="mdui-col-xs-12 mdui-col-md-6">
+            <div class="col-12 col-md-6">
                 <h4>{{locale .Context "0000017"}}</h4>
                 <p>{{ index .info "Process" }}</p>
                 <h4>{{locale .Context "0000018"}}</h4>
@@ -74,56 +78,66 @@
             </div>
         </div>
     </div>
-    <div class="mdui-panel-item mdui-panel-item-open">
-        <div class="mdui-panel-item-header">
-            <i class="mdui-icon material-icons">&#xe24b;</i>
-            <div class="mdui-panel-item-title">{{locale .Context "0000023"}}</div>
-            <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
-        </div>
-        <div class="mdui-panel-item-body">
-            <div class="mdui-row">
-                <div class="mdui-col-xs-12">
-                    <div id="cpu-collection" class="graph">
-                        <div class="mdui-spinner"></div>
-                    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-cpu"></i>
+            {{locale .Context "0000023"}}
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12">
+                <div id="cpu-collection" class="graph">
+                    <div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="mdui-panel-item mdui-panel-item-open">
-        <div class="mdui-panel-item-header">
-            <i class="mdui-icon material-icons">&#xe1db;</i>
-            <div class="mdui-panel-item-title">{{locale .Context "0000027"}}</div>
-            <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
-        </div>
-        <div class="mdui-panel-item-body">
-                <div class="mdui-col-lg-3">
-                    <div class="mdui-container" style="overflow: auto; max-height: 50vh;">
-                        {{ range $mountpoint, $stat := .latest.Disk }}
-                        <div class="mdui-row">
-                            <h4>{{ $mountpoint }}</h4>
-                            <p>{{ index $stat "used" | sizeFormat }} / {{ index $stat "total" | sizeFormat }}</p>
-                            <div id="disk_status_{{ $mountpoint | hash }}" class="line"></div>
-                        </div>
-                        {{ end }}
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-hdd-stack"></i>
+            {{locale .Context "0000027"}}
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="container-fluid overflow-auto" style="max-height: 50vh;">
+                    {{ range $mountpoint, $stat := .latest.Disk }}
+                    <div class="mb-3">
+                        <h4>{{ $mountpoint }}</h4>
+                        <p>{{ index $stat "used" | sizeFormat }} / {{ index $stat "total" | sizeFormat }}</p>
+                        <div id="disk_status_{{ $mountpoint | hash }}" class="line"></div>
                     </div>
-                </div>
-                <div class="mdui-col-lg-9">
-                    <div id="disk-collection" class="graph">
-                        <div class="mdui-spinner"></div>
-                    </div>
+                    {{ end }}
                 </div>
             </div>
-    </div>
-    <div class="mdui-panel-item mdui-panel-item-open">
-        <div class="mdui-panel-item-header">
-            <i class="mdui-icon material-icons">&#xe322;</i>
-            <div class="mdui-panel-item-title">{{locale .Context "0000024"}}</div>
-            <div class="mdui-panel-item-summary">{{locale .Context "0000025"}}</div>
-            <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
+            <div class="col-lg-9">
+                <div id="disk-collection" class="graph">
+                    <div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>
+                </div>
+            </div>
         </div>
-        <div class="mdui-panel-item-body">
-            <div class="mdui-col-lg-3">
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-memory"></i>
+            {{locale .Context "0000024"}}
+        </h5>
+        <small class="text-muted ms-2">{{locale .Context "0000025"}}</small>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-3">
                 <h4>{{locale .Context "0000024"}}</h4>
                 <p>{{ index .latest "Memory" "Mem" "used" | sizeFormat}} / {{ index .latest "Memory" "Mem" "total" | sizeFormat }}</p>
                 <div id="memory_status" class="line"></div>
@@ -131,89 +145,90 @@
                 <p>{{ index .latest "Memory" "Swap" "used" | sizeFormat}} / {{ index .latest "Memory" "Swap" "total" | sizeFormat }}</p>
                 <div id="swap_status" class="line"></div>
             </div>
-            <div class="mdui-col-lg-9">
+            <div class="col-lg-9">
                 <div id="memory-collection" class="graph">
-                    <div class="mdui-spinner"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="mdui-panel-item mdui-panel-item-open">
-        <div class="mdui-panel-item-header">
-            <i class="mdui-icon material-icons">&#xe640;</i>
-            <div class="mdui-panel-item-title">{{locale .Context "0000026"}}</div>
-            <div class="mdui-panel-item-summary">{{locale .Context "0000029"}}</div>
-            <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
-        </div>
-        <div class="mdui-panel-item-body">
-            <div class="mdui-col-xs-12">
-                <div id="network-collection">
-                    <div class="mdui-spinner"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="mdui-panel-item mdui-panel-item-open">
-        <div class="mdui-panel-item-header">
-            <i class="mdui-icon material-icons">&#xe640;</i>
-            <div class="mdui-panel-item-title">{{locale .Context "0000030"}}</div>
-            <div class="mdui-panel-item-summary">{{locale .Context "0000031"}}</div>
-            <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
-        </div>
-        <div class="mdui-panel-item-body">
-            <div class="mdui-col-xs-12">
-                <div id="io-collection">
-                    <div class="mdui-spinner"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="mdui-panel-item mdui-panel-item-open">
-        <div class="mdui-panel-item-header">
-            <i class="mdui-icon material-icons" style="color: #5dd8ff;">&#xeb3b;</i>
-            <div class="mdui-panel-item-title">{{locale .Context "0000032"}}</div>
-            <div class="mdui-panel-item-summary">{{locale .Context "0000033"}}</div>
-            <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
-        </div>
-        <div class="mdui-panel-item-body">
-            <div class="mdui-col-xs-12">
-                <div id="thermal-collection" class="graph">
-                    <div class="mdui-spinner"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="mdui-panel-item mdui-panel-item-open">
-        <div class="mdui-panel-item-header">
-            <i class="mdui-icon material-icons" style="color: #009032;">&#xe1a5;</i>
-            <div class="mdui-panel-item-title">{{locale .Context "0000034"}}</div>
-            <div class="mdui-panel-item-summary">{{locale .Context "0000035"}}</div>
-            <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
-        </div>
-        <div class="mdui-panel-item-body">
-            <div class="mdui-col-xs-12">
-                <div id="battery-collection" class="graph">
-                    <div class="mdui-spinner"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="mdui-panel-item mdui-panel-item-open">
-        <div class="mdui-panel-item-header">
-            <i class="mdui-icon material-icons" style="color: #900088;">&#xe01b;</i>
-            <div class="mdui-panel-item-title">{{locale .Context "0000036"}}</div>
-            <div class="mdui-panel-item-summary">{{locale .Context "0000037"}}</div>
-            <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
-        </div>
-        <div class="mdui-panel-item-body">
-            <div class="mdui-col-xs-12">
-                <div id="ping-collection" class="graph">
-                    <div class="mdui-spinner"></div>
+                    <div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-pci-card-network"></i>
+            {{locale .Context "0000026"}}
+        </h5>
+        <small class="text-muted ms-2">{{locale .Context "0000029"}}</small>
+    </div>
+    <div class="card-body">
+        <div id="network-collection">
+            <div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-hdd"></i>
+            {{locale .Context "0000030"}}
+        </h5>
+        <small class="text-muted ms-2">{{locale .Context "0000031"}}</small>
+    </div>
+    <div class="card-body">
+        <div id="io-collection">
+            <div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-thermometer-half"></i>
+            {{locale .Context "0000032"}}
+        </h5>
+        <small class="text-muted ms-2">{{locale .Context "0000033"}}</small>
+    </div>
+    <div class="card-body">
+        <div id="thermal-collection" class="graph">
+            <div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-battery-charging"></i>
+            {{locale .Context "0000034"}}
+        </h5>
+        <small class="text-muted ms-2">{{locale .Context "0000035"}}</small>
+    </div>
+    <div class="card-body">
+        <div id="battery-collection" class="graph">
+            <div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-reception-4"></i>
+            {{locale .Context "0000036"}}
+        </h5>
+        <small class="text-muted ms-2">{{locale .Context "0000037"}}</small>
+    </div>
+    <div class="card-body">
+        <div id="ping-collection" class="graph">
+            <div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>
+        </div>
+    </div>
+</div>
+
 <script>
     var size_format = function(size) {
         size = parseFloat(size);
@@ -246,8 +261,17 @@
     new ProgressBar.Line(memory_status, bar_config).animate({{ index .latest "Memory" "Mem" "percent" }}/100);
     new ProgressBar.Line(swap_status, bar_config).animate({{ index .latest "Memory" "Swap" "percent" }}/100);
 
+    function apiDateUrl(apiUrl) {
+        if (window.selectedDate) {
+            var url = new URL(apiUrl, window.location.origin);
+            url.searchParams.set('date', window.selectedDate);
+            return url.toString();
+        }
+        return apiUrl;
+    }
+
     $.ajax({
-        url: {{ printf "%s/api/network/%s" .base_url .uuid | js }} , method: "get", dataType: 'json',
+        url: apiDateUrl({{ printf "%s/api/network/%s" .base_url .uuid | js }}), method: "get", dataType: 'json',
         async: true,
         success: function(e){
             if (e == null || Object.keys(e).length === 0){
@@ -296,8 +320,9 @@
         },
         error: function () {document.getElementById('network-collection').parentNode.innerHTML="Fail to load network data.";}
     });
+
     $.ajax({
-        url:  {{ printf "%s/api/io/%s" .base_url .uuid | js }} , method: "get", dataType: 'json',
+        url: apiDateUrl({{ printf "%s/api/io/%s" .base_url .uuid | js }}), method: "get", dataType: 'json',
         async: true,
         success: function(e){
             if (e == null || Object.keys(e).length === 0){
@@ -354,8 +379,9 @@
         },
         error: function () {document.getElementById('io-collection').parentNode.innerHTML="Fail to load IO data.";}
     });
+
     $.ajax({
-        url: {{ printf "%s/api/disk/%s" .base_url .uuid | js }} , method: "get", dataType: 'json',
+        url: apiDateUrl({{ printf "%s/api/disk/%s" .base_url .uuid | js }}), method: "get", dataType: 'json',
         async: true,
         success: function(e){
             if (e == null || Object.keys(e).length === 0){
@@ -391,7 +417,7 @@
     });
 
     $.ajax({
-        url: {{ printf "%s/api/memory/%s" .base_url .uuid | js }}, method: "get", dataType: 'json',
+        url: apiDateUrl({{ printf "%s/api/memory/%s" .base_url .uuid | js }}), method: "get", dataType: 'json',
         async: true,
         success: function(e){
             if (e == null || Object.keys(e).length === 0){
@@ -425,8 +451,9 @@
         },
         error: function () {document.getElementById('memory-collection').parentNode.innerHTML="Fail to load memory data.";}
     });
+
     $.ajax({
-        url: {{ printf "%s/api/cpu/%s" .base_url .uuid | js }}, method: "get", dataType: 'json',
+        url: apiDateUrl({{ printf "%s/api/cpu/%s" .base_url .uuid | js }}), method: "get", dataType: 'json',
         async: true,
         success: function(e){
             if (e == null || Object.keys(e).length === 0){
@@ -460,7 +487,7 @@
     });
 
     $.ajax({
-        url: {{ printf "%s/api/thermal/%s" .base_url .uuid | js }}, method: "get", dataType: 'json',
+        url: apiDateUrl({{ printf "%s/api/thermal/%s" .base_url .uuid | js }}), method: "get", dataType: 'json',
         async: true,
         success: function(e){
             if (e == null || Object.keys(e).length === 0){
@@ -499,9 +526,8 @@
         error: function () {document.getElementById('thermal-collection').parentNode.innerHTML="Fail to load sensor data.";}
     });
 
-    
     $.ajax({
-        url: {{ printf "%s/api/battery/%s" .base_url .uuid | js }}, method: "get", dataType: 'json',
+        url: apiDateUrl({{ printf "%s/api/battery/%s" .base_url .uuid | js }}), method: "get", dataType: 'json',
         async: true,
         success: function(e){
             if (e == null || Object.keys(e).length === 0){
@@ -537,10 +563,8 @@
         error: function () {document.getElementById('battery-collection').parentNode.innerHTML="Fail to load sensor data.";}
     });
 
-    
-
     $.ajax({
-        url: {{ printf "%s/api/ping/%s" .base_url .uuid | js }}, method: "get", dataType: 'json',
+        url: apiDateUrl({{ printf "%s/api/ping/%s" .base_url .uuid | js }}), method: "get", dataType: 'json',
         async: true,
         success: function(e){
             if (e == null || Object.keys(e).length === 0){
@@ -587,4 +611,3 @@
         ctx_thermal && ctx_thermal.resize();
     };
 </script>
-{{end}}

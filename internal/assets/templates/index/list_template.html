@@ -1,5 +1,4 @@
-{{ define "list_template.html" }}
-<style>
+﻿<style>
     .line {
         margin: 20px;
         height: 8px;
@@ -34,78 +33,58 @@
         });
     }
 </script>
-<div class="mdui-panel" mdui-panel>
-    <div class="mdui-panel-item mdui-panel-item-open">
-        <div class="mdui-panel-item-header">
-            <i class="mdui-icon material-icons">&#xe8ef;</i>
-            <div class="mdui-panel-item-title">{{ locale .Context "0000040" }}</div>
-            <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
-        </div>
-        <div class="mdui-panel-item-body mdui-typo">
-            <div class="mdui-table-fluid">
-                <table class="mdui-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>{{ locale .Context "0000046" }}</th>
-                            <th>{{ locale .Context "0000045" }}</th>
-                            <th>{{ locale .Context "0000020" }}</th>
-                            <th class="mdui-hidden-sm-down">{{ locale .Context "0000019" }}</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {{ range $uuid, $latest := .online }}
-                        <tr>
-                            <td>
-                                <i class="mdui-icon material-icons mdui-text-color-green" mdui-tooltip="{'content': 'Online'}">&#xe2bf;</i>
-                            </td>
-                            <td>
-                                <span
-                                    class="flag-icon flag-icon-{{ index $.info $uuid "Country Code" | lower }}"
-                                    mdui-tooltip="{'content': {{ default (index $.info $uuid "Country") "Unknown" }}}"></span>
-                                {{ default (index $.name $uuid ) (index $.info $uuid "IPV4")  }}
-                            </td>
-                            <td>
-                                <span class="icon-{{ index $.info $uuid "System Version" | iconName }}"></span>
-                                <script>load_icon({{ index $.info $uuid "System Version" | iconName }},{{ index $.info $uuid "System Version" | iconURL }}, {{ index $.info $uuid "System Version" | iconColor }})</script>
-                            </td>
-                            <td>
-                                {{ index $.info $uuid "Uptime" }}
-                            </td>
-                            <td class="mdui-hidden-sm-down">
-                                {{ index $.info $uuid "Throughput" }}
-                            </td>
-                        </tr>
-                        {{ end }}
-                        {{ range $uuid, $latest := .offline }}
-                        <tr>
-                            <td>
-                                <i class="mdui-icon material-icons mdui-text-color-red" mdui-tooltip="{'content': 'Offline'}">&#xe2c1;</i>
-                            </td>
-                            <td>
-                                <span
-                                    class="flag-icon flag-icon-{{ index $.info $uuid "Country Code" | lower }}"
-                                    mdui-tooltip="{'content': {{ default (index $.info $uuid "Country") "Unknown" }}}"></span>
-                                    {{ default (index $.name $uuid ) (index $.info $uuid "IPV4")  }}
-                            </td>
-                            <td>
-                                <span class="icon-{{ index $.info $uuid "System Version" | iconName }}"></span>
-                                <script>load_icon({{ index $.info $uuid "System Version" | iconName }},{{ index $.info $uuid "System Version" | iconURL }}, {{ index $.info $uuid "System Version" | iconColor }})</script>
-                            </td>
-                            <td>
-                                {{ index $.info $uuid "Uptime" }}
-                            </td>
-                            <td class="mdui-hidden-sm-down">
-                                {{ index $.info $uuid "Throughput" }}
-                            </td>
-                        </tr>
-                        {{ end }}
-                    </tbody>
-                </table>
-            </div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex align-items-center">
+        <span class="material-icons me-2">view_list</span>
+        <h5 class="mb-0">{{ locale .Context "0000040" }}</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>{{ locale .Context "0000046" }}</th>
+                        <th>{{ locale .Context "0000045" }}</th>
+                        <th>{{ locale .Context "0000020" }}</th>
+                        <th class="d-none d-sm-table-cell">{{ locale .Context "0000019" }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{ range $uuid, $latest := .online }}
+                    <tr>
+                        <td><span class="material-icons text-success" title="Online"><i class="bi bi-cloud-check"></i></span></td>
+                        <td>
+                            <span class="flag-icon flag-icon-{{ index $.info $uuid "Country Code" | lower }} me-1" title="{{ default (index $.info $uuid "Country") "Unknown" }}"></span>
+                            {{ default (index $.name $uuid) (index $.info $uuid "IPV4") }}
+                        </td>
+                        <td>
+                            <span class="icon-{{ index $.info $uuid "System Version" | iconName }}"></span>
+                            <script>load_icon('{{ index $.info $uuid "System Version" | iconName }}','{{ index $.info $uuid "System Version" | iconURL }}','{{ index $.info $uuid "System Version" | iconColor }}')</script>
+                        </td>
+                        <td>{{ index $.info $uuid "Uptime" }}</td>
+                        <td class="d-none d-sm-table-cell">{{ index $.info $uuid "Throughput" }}</td>
+                    </tr>
+                    {{ end }}
+                    {{ range $uuid, $latest := .offline }}
+                    <tr>
+                        <td><span class="material-icons text-danger" title="Offline"><i class="bi bi-cloud-slash"></i></span></td>
+                        <td>
+                            <span class="flag-icon flag-icon-{{ index $.info $uuid "Country Code" | lower }} me-1" title="{{ default (index $.info $uuid "Country") "Unknown" }}"></span>
+                            {{ default (index $.name $uuid) (index $.info $uuid "IPV4") }}
+                        </td>
+                        <td>
+                            <span class="icon-{{ index $.info $uuid "System Version" | iconName }}"></span>
+                            <script>load_icon('{{ index $.info $uuid "System Version" | iconName }}','{{ index $.info $uuid "System Version" | iconURL }}','{{ index $.info $uuid "System Version" | iconColor }}')</script>
+                        </td>
+                        <td>{{ index $.info $uuid "Uptime" }}</td>
+                        <td class="d-none d-sm-table-cell">{{ index $.info $uuid "Throughput" }}</td>
+                    </tr>
+                    {{ end }}
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
-<script>
-</script>
-{{ end }}
+

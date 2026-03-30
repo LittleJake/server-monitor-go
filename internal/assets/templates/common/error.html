@@ -1,182 +1,44 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>{{locale .Context "0000048" }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.4.6/css/flag-icon.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mdui/1.0.2/css/mdui.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css" integrity="sha512-t7Few9xlddEmgd3oKZQahkNI4dS6l80+eGEzFQiqtyVYdvcSG2D3Iub77R20BdotfRPA9caaRkg1tyaJiPmO0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     <style>
-        /* Base */
-        h1{
-            margin: 10px 0 0;
-            font-size: 28px;
-            font-weight: 500;
-            line-height: 32px;
-        }
-        h2{
-            color: #4288ce;
-            font-weight: 400;
-            padding: 6px 0;
-            margin: 6px 0 0;
-            font-size: 18px;
-            border-bottom: 1px solid #eee;
-        }
-        h3{
-            margin: 12px;
-            font-size: 16px;
-            font-weight: bold;
-        }
-        abbr{
-            cursor: help;
-            text-decoration: underline;
-            text-decoration-style: dotted;
-        }
-        .line-error{
-            background: #f8cbcb;
-        }
-
-        .echo table {
-            width: 100%;
-        }
-
-        .echo div {
-            padding: 16px;
-            overflow: auto;
-            font-size: 85%;
-            line-height: 1.45;
-            background-color: #f7f7f7;
-            border: 0;
-            border-radius: 3px;
-            font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
-        }
-
-        /* Exception Info */
-        .exception {
-            margin-top: 20px;
-        }
-        .exception .message{
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-bottom: 0 none;
-            line-height: 18px;
-            font-size:16px;
-            border-top-left-radius: 4px;
-            border-top-right-radius: 4px;
-            font-family: Consolas,"Liberation Mono",Courier,Verdana,"微软雅黑";
-        }
-
-        .exception .code{
-            float: left;
-            text-align: center;
-            color: #fff;
-            margin-right: 12px;
-            padding: 16px;
-            border-radius: 4px;
-            background: #999;
-        }
-        .exception .trace{
-            padding: 6px;
-            border: 1px solid #ddd;
-            border-top: 0 none;
-            line-height: 16px;
-            font-size:14px;
-            font-family: Consolas,"Liberation Mono",Courier,Verdana,"微软雅黑";
-        }
-        .exception .trace ol{
-            margin: 12px;
-        }
-        .exception .trace ol li{
-            padding: 2px 4px;
-        }
-        .exception div:last-child{
-            border-bottom-left-radius: 4px;
-            border-bottom-right-radius: 4px;
-        }
-
-        /* Exception Variables */
-        .exception-var table{
-            width: 100%;
-            margin: 12px 0;
-            box-sizing: border-box;
-            table-layout:fixed;
-            word-wrap:break-word;
-        }
-        .exception-var table caption{
-            text-align: left;
-            font-size: 16px;
-            font-weight: bold;
-            padding: 6px 0;
-        }
-        .exception-var table caption small{
-            font-weight: 300;
-            display: inline-block;
-            margin-left: 10px;
-            color: #ccc;
-        }
-        .exception-var table tbody{
-            font-size: 13px;
-            font-family: Consolas,"Liberation Mono",Courier,"微软雅黑";
-        }
-        .exception-var table td{
-            padding: 0 6px;
-            vertical-align: top;
-            word-break: break-all;
-        }
-        .exception-var table td:first-child{
-            width: 28%;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-
-        /* Copyright Info */
-        .copyright{
-            margin-top: 24px;
-            padding: 12px 0;
-            border-top: 1px solid #eee;
-        }
+        body {background: #f7f9fc;}
+        #main {min-height: calc(100vh - 150px);}
+        .bottom-nav{padding: 10px 0;width: 100%; background: #1f2f4d; color: #fff;}
+        .nav-text{margin: 20px 20px;}
+        .line-error{background: #f8cbcb;}
+        .echo pre{background-color: #f7f7f7; padding: 16px; border-radius: 6px; overflow:auto;}
+        .exception {margin-top: 20px;}
     </style>
 </head>
-<body class="mdui-appbar-with-toolbar mdui-theme-primary-indigo mdui-theme-accent-indigo">
-<style>
-    #main {min-height: calc(100vh - 150px);}
-    .bottom-nav{padding: 10px 0;width: 100%;}
-    .nav-text{margin: 20px 20px;}
-</style>
-<div class="mdui-appbar mdui-appbar-fixed">
-    <div class="mdui-toolbar mdui-color-theme">
-        <a href="javascript:window.history.back();" class="mdui-btn mdui-btn-icon mdui-ripple">
-            <i class="mdui-icon material-icons">&#xe5c4;</i>
-        </a>
-        <a href="/" class="mdui-typo-headline">{{ locale .Context "0000039" }}</a>
-        <div class="mdui-toolbar-spacer"></div>
+<body>
+<nav class="navbar navbar-dark bg-primary fixed-top">
+    <div class="container-fluid">
+        <a href="javascript:window.history.back();" class="btn btn-secondary btn-sm me-2">&larr;</a>
+        <a href="/" class="navbar-brand">{{ locale .Context "0000039" }}</a>
     </div>
-</div>
-<div class="mdui-container">
-    <div class="mdui-panel" mdui-panel id="main">
-        <div class="mdui-panel-item mdui-panel-item-open">
-            <div class="mdui-panel-item-header">
-                <div class="mdui-panel-item-title">{{ locale .Context "0000050" }}</div>
-            </div>
-            <div class="mdui-panel-item-body">
-                <div class="echo">
-                    <!-- <?php echo $echo;?> -->
-                </div>
-                {{ if .Debug }}
-                <div class="exception">
-                    <div class="message">
+</nav>
 
-                        <div class="info">
-                            <div>
-                                <h2>{{ .Error }}</h2>
-                            </div>
-                            <div>
-                                <h1>{{ .Message }}</h1>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="trace">
-                        <h2>Stack Trace</h2>
+<div class="container-fluid pt-5 mt-3">
+    <div class="card" id="main">
+        <div class="card-header">{{ locale .Context "0000050" }}</div>
+        <div class="card-body">
+            <div class="echo"></div>
+            {{ if .Debug }}
+            <div class="exception">
+                <div class="alert alert-danger">
+                    <h2>{{ .Error }}</h2>
+                    <h1>{{ .Message }}</h1>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-header">Stack Trace</div>
+                    <div class="card-body">
                         <ol>
                             {{ range .StackTraceLines }}
                             <li>{{ . }}</li>
@@ -184,60 +46,51 @@
                         </ol>
                     </div>
                 </div>
-                {{ else }}
-                <div class="exception">
-                    <div class="info"><h1>{{ locale .Context "0000047" }}</h1></div>
-                </div>
-                {{ end }}
+            </div>
+            {{ else }}
+            <div class="exception alert alert-warning"><h1>{{ locale .Context "0000047" }}</h1></div>
+            {{ end }}
 
-                {{ if .Debug }}
-                <div class="exception-var">
-                    <h2>Exception Datas</h2>
-                    <table>
+            {{ if .Debug }}
+            <div class="card mb-3">
+                <div class="card-header">Exception Data</div>
+                <div class="card-body p-0">
+                    <table class="table mb-0">
                         <tbody>
                         {{ range $key, $val := .Data }}
-                        <tr>
-                            <td>{{ $key }}</td>
-                            <td>{{ $val }}</td>
-                        </tr>
+                        <tr><td>{{$key}}</td><td>{{$val}}</td></tr>
                         {{ end }}
                         {{ range $key, $val := .Request.Header }}
-                        <tr>
-                            <td>{{ $key }}</td>
-                            <td>{{ $val }}</td>
-                        </tr>
+                        <tr><td>{{$key}}</td><td>{{$val}}</td></tr>
                         {{ end }}
                         </tbody>
                     </table>
                 </div>
-                {{ end }}
-                <!-- golang env output -->
-                {{ if .Debug }}
-                <div class="exception-var">
-                    <h2>Environment Variables</h2>
-                    <table>
+            </div>
+            <div class="card mb-3">
+                <div class="card-header">Environment Variables</div>
+                <div class="card-body p-0">
+                    <table class="table mb-0">
                         <tbody>
                         {{ range .Envs }}
-                        <tr>
-                            <td>{{ .Key }}</td>
-                            <td>{{ .Value }}</td>
-                        </tr>
+                        <tr><td>{{ .Key }}</td><td>{{ .Value }}</td></tr>
                         {{ end }}
                         </tbody>
                     </table>
                 </div>
-                {{ end }}
             </div>
+            {{ end }}
         </div>
     </div>
 </div>
-<div class="bottom-nav mdui-color-indigo">
+
+<div class="bottom-nav">
     <div class="nav-text">
-        <p class="mdui-text-color-white-text">{{ locale .Context "0000051" }}</p>
-        <p class="mdui-text-color-white-secondary">{{ locale .Context "0000044" }}</p>
+        <p>{{ locale .Context "0000051" }}</p>
+        <p>{{ locale .Context "0000044" }}</p>
     </div>
 </div>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdui/1.0.2/js/mdui.min.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 </body>
 </html>
